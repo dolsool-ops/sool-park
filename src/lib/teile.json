@@ -1,0 +1,23 @@
+[
+	{
+		"nr": 1,
+		"name": "Grundlagen",
+		"von": 1,
+		"bis": 5,
+		"text": "Was geschieht, wenn eine Maschine besser kann, was wir lieben; was aus dem Versprechen des Netzes wurde; Turings Frage; wie ein Sprachmodell arbeitet und was es mit dem Gehirn verbindet; Gespräch mit dem Neurowissenschaftler Il Memming Park."
+	},
+	{
+		"nr": 2,
+		"name": "Das Modell und wir",
+		"von": 6,
+		"bis": 9,
+		"text": "Das Netz als dunkler Wald (Konior) und als Ort einer Spiritualität (Remilia-Manifest); wie wir selbst mit KI studieren; Sprache, Bedeutung und Denken; Haraways Cyborgs."
+	},
+	{
+		"nr": 3,
+		"name": "Kritik",
+		"von": 10,
+		"bis": 13,
+		"text": "Weltbilder und Arbeit; Kreativität, Literatur und die eigene Stimme; Klima; Zukunftsentwürfe."
+	}
+]

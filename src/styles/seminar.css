@@ -180,6 +180,12 @@ body.sem {
 	transition: background 0.15s;
 }
 .sem-row:hover { background: rgba(31, 75, 255, 0.05); }
+/* the three parts of the seminar on the overview page (src/lib/teile.json, since 02.12.2026) */
+.sem-teil { padding: 3rem 0.6rem 1.1rem; border-bottom: 2px solid var(--ink); }
+.sem-list > .sem-teil:first-child { padding-top: 1.8rem; }
+.sem-teil-nr { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ac); }
+.sem-teil h2 { font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; margin: 0.55rem 0 0.5rem; }
+.sem-teil p { margin: 0; max-width: 46rem; font-size: 17px; line-height: 1.5; color: #3a404c; }
 .sem-row .nr { grid-row: span 2; font: 700 48px/0.9 var(--grotesk); letter-spacing: -0.04em; color: var(--ac); }
 .sem-row h3 { font-weight: 600; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
 .sem-row .dat { font: 13px/1.6 var(--mono); color: var(--mute); text-align: right; white-space: nowrap; }

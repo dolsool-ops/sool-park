@@ -4,6 +4,8 @@ import Seminar from '../../../layouts/Seminar.astro';
 import Pfad from '../../../components/seminar/Pfad.astro';
 import { freigaben } from '../../../lib/freigabe';
 import { AUSFAELLE, datumText } from '../../../lib/ausfall';
+// the seminar's three parts (since 02.12.2026; same wording as the participants' plan, "Aufbau")
+import TEILE from '../../../lib/teile.json';
 
 const sitzungen = (await getCollection('sitzungen')).sort((a, b) => a.data.nr - b.data.nr);
 const slug = (nr: number) => String(nr).padStart(2, '0');
@@ -18,6 +20,7 @@ const zeilen = [
 	...sitzungen.map(({ data }) => ({ datum: iso(data.datum), s: data })),
 	...AUSFAELLE.map((datum) => ({ datum, s: null })),
 ].sort((a, b) => a.datum.localeCompare(b.datum));
+const teilAb = (nr: number) => TEILE.find((t) => t.von === nr);
 ---
 
 <Seminar
@@ -58,6 +61,14 @@ const zeilen = [
 					<p class="frage">Die Sitzung entfällt.</p>
 				</div>
 			) : (
+				<Fragment>
+				{teilAb(s.nr) && (
+					<div class="sem-teil" id={`teil-${teilAb(s.nr)!.nr}`}>
+						<span class="sem-teil-nr">Teil {teilAb(s.nr)!.nr} · Sitzungen {teilAb(s.nr)!.von}–{teilAb(s.nr)!.bis}</span>
+						<h2>{teilAb(s.nr)!.name}</h2>
+						<p>{teilAb(s.nr)!.text}</p>
+					</div>
+				)}
 				<a class="sem-row" href={`/teaching/digitalitaet/${slug(s.nr)}/`} data-datum={datum} data-freigabe={fg[slug(s.nr)] ?? undefined}>
 					<span class="nr">{slug(s.nr)}</span>
 					<h3>
@@ -73,6 +84,7 @@ const zeilen = [
 							.join(' · ')}
 					</span>
 				</a>
+				</Fragment>
 			))
 		}
 	</div>
