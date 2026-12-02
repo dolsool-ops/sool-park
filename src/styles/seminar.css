@@ -282,6 +282,16 @@ body.sem {
 .stimme blockquote { margin: 0; padding: 0; border: 0; font-style: normal; font-size: 19px; line-height: 1.55; }
 .stimme .quelle { margin: 0.35rem 0 0; font: 11.5px/1.45 var(--mono); color: var(--mute); word-break: break-word; }
 
+/* ---------- guest ---------- */
+.gast { max-width: 46rem; padding: 1.4rem 1.6rem 1.5rem; border: 1.5px solid var(--ink); border-left: 8px solid var(--ac); background: #fff; }
+.gast-name { margin: 0; font: 700 34px/1.05 var(--grotesk); letter-spacing: -0.03em; }
+.gast-rolle { margin: 0.6rem 0 0; font: 13px/1.5 var(--mono); color: var(--mute); }
+.gast-text { margin: 1.1rem 0 0; font-size: 18px; line-height: 1.55; }
+.gast-links { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.gast-links a { font: 500 14px/1.4 var(--mono); color: var(--ac); text-decoration: none; }
+.gast-links a:hover { text-decoration: underline; }
+@media (max-width: 560px) { .gast { padding: 1.1rem 1.1rem 1.2rem; } .gast-name { font-size: 28px; } }
+
 .sem-weiter { margin-top: 2rem; }
 .sem-weiter ul { list-style: none; margin: 0; padding: 0; }
 .sem-weiter li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }

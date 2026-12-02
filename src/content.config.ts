@@ -102,6 +102,8 @@ const sitzungen = defineCollection({
 					pdf: z.string().optional(),
 					lizenz: z.string().optional(),
 					folgt: z.boolean().optional(),
+					// not in the reader; the PDF goes to participants by mail
+					mail: z.boolean().optional(),
 				}),
 			)
 			.default([]),
@@ -124,6 +126,15 @@ const sitzungen = defineCollection({
 			.default([]),
 		zitat: z
 			.object({ text: z.string(), quelle: z.string(), uebersetzung: z.string().optional() })
+			.optional(),
+		// guest of the session: short profile and links to the person
+		gast: z
+			.object({
+				name: z.string(),
+				rolle: z.string(),
+				text: z.string(),
+				links: z.array(z.object({ titel: z.string(), url: z.string().url() })).default([]),
+			})
 			.optional(),
 		// further reading, not in the reader: links only
 		weiterlesen: z

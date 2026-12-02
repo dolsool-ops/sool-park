@@ -68,7 +68,7 @@ const zeilen = [
 					<span class="dat">{s.termin_folgt ? 'Termin folgt' : `Mi ${tag(s.datum)}`}</span>
 					<p class="frage">{s.leitfrage}</p>
 					<span class="cnt">
-						{[s.videos.length > 0 && anzahl(s.videos.length, 'Video', 'Videos'), s.texte.length > 0 ? anzahl(s.texte.length, 'Text', 'Texte') : 'ohne Lektüre']
+						{[s.gast && `Gast: ${s.gast.name}`, s.videos.length > 0 && anzahl(s.videos.length, 'Video', 'Videos'), s.texte.length > 0 ? anzahl(s.texte.length, 'Text', 'Texte') : 'ohne Lektüre']
 							.filter(Boolean)
 							.join(' · ')}
 					</span>
