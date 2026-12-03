@@ -160,6 +160,11 @@ body.sem {
 
 .sem-prose { max-width: 42rem; }
 .sem-prose p { margin: 0 0 1.1em; }
+/* notes from a session as an image (session 5, since 03.12.2026) */
+.sem-notiz { margin: 1rem 0 0; }
+.sem-notiz img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+.sem-notiz a:hover img { border-color: var(--ac); }
+.sem-notiz figcaption { margin-top: 0.6rem; font: 12px/1.5 var(--mono); color: var(--mute); }
 
 /* ---------- prev / next ---------- */
 .sem-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 5rem; }
